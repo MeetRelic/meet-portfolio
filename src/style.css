@@ -73,7 +73,6 @@ body { margin: 0; min-width: 320px; }
 .dev-arm { animation: dev-tap .36s ease-in-out infinite alternate; }
 .dev-arm-right { animation-delay: -.36s; }
 .dev-glow { animation: dev-flicker 2.4s ease-in-out infinite alternate; }
-.dev-logo { fill: #c2386f; font: 700 30px var(--font-display); letter-spacing: -.08em; }
 .dev-symbol { fill: #ffb86b; font: 600 20px ui-monospace, monospace; animation: dev-rise 4.4s ease-out infinite; }
 .dev-steam { fill: none; stroke: #f4f3ee; stroke-width: 3; stroke-linecap: round; opacity: .4; animation: dev-steam 3s ease-out infinite; }
 .dev-steam-late { animation-delay: -1.5s; }

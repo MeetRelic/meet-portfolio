@@ -1,5 +1,5 @@
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef } from 'react'
-import { prefersStill } from './LaunchIntro.jsx'
+import { prefersStill } from './motion.js'
 import './playground.css'
 
 const NARROW = 768

@@ -70,7 +70,6 @@ export default function DeveloperScene({ className = '' }) {
       <rect y="446" width="400" height="54" fill="#d9b99f" /><rect y="446" width="400" height="6" fill="#efd3bd" />
       <path d="M140 352 h120 a9 9 0 0 1 9 8 l7 82 h-152 l7 -82 a9 9 0 0 1 9 -8 Z" fill="url(#dev-lid)" />
       <rect x="112" y="440" width="176" height="9" rx="4.5" fill="#8f9287" />
-      <text x="200" y="409" textAnchor="middle" className="dev-logo">M.</text>
 
       <g>
         <path className="dev-steam" d="M338 404 q-7 -9 0 -18 t0 -18" /><path className="dev-steam dev-steam-late" d="M350 404 q-7 -9 0 -18 t0 -18" />

@@ -5,7 +5,7 @@ const DRAG_THRESHOLD = 6
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const wrap = (value, count) => ((value % count) + count) % count
 
-export default function ProjectDisc({ projects, ready = true }) {
+export default function ProjectDisc({ projects }) {
   const count = projects.length
   const step = 360 / count
   const [active, setActive] = useState(0)
@@ -63,13 +63,12 @@ export default function ProjectDisc({ projects, ready = true }) {
     spinTo(motion.current.target - offset)
   }
 
-  // Spin the disc into place the first time it scrolls into view after the intro.
+  // Spin the disc into place the first time it scrolls into view.
   useEffect(() => {
     paint(0)
     const state = motion.current
     if (reducedMotion()) return undefined
     paint(step * 2)
-    if (!ready) return undefined
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
       observer.disconnect()
@@ -80,7 +79,7 @@ export default function ProjectDisc({ projects, ready = true }) {
       observer.disconnect()
       cancelAnimationFrame(state.frame)
     }
-  }, [paint, ready, spinTo, step])
+  }, [paint, spinTo, step])
 
   // The front card's resting spot, which the panel opens from and closes to.
   const getOrigin = useCallback(() => {

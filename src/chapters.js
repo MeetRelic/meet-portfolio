@@ -1,0 +1,29 @@
+// The career story on the landing page, oldest first. Every claim is from the resume.
+// figure is optional: a chapter without a number shows its headline instead.
+export const chapters = [
+  {
+    id: 'tcs', company: 'TCS', years: '2019 – 2021', title: 'Building the foundations',
+    figure: { value: 90, suffix: '%', label: 'better daily reporting efficiency, with an internal portal' },
+    text: 'Modernized legacy applications and developed transactional microservices on a Royal Bank of Canada project.',
+  },
+  {
+    id: 'sigmoid', company: 'Sigmoid', years: '2021 – 2022', title: 'Fuelled by big data',
+    figure: { value: 40, suffix: '%', label: 'better data storage efficiency' },
+    text: 'Designed a big data solution for a client’s trading platform, and cut infrastructure costs by 30%.',
+  },
+  {
+    id: 'upstox', company: 'Upstox', years: '2022 – 2023', title: 'Trading takes off',
+    figure: { value: 5, suffix: 'M+', label: 'customers served by the mutual funds backend' },
+    text: 'Architected a trading backend for exchanges like NSE and BSE: 40% more trading volume and 50% lower latency.',
+  },
+  {
+    id: 'billdesk', company: 'BillDesk', years: '2023 – 2025', title: 'Payments at scale',
+    figure: { value: 100, suffix: 'M+', label: 'customer ecosystem served' },
+    text: 'Led modernization of services supporting Google Pay and Paytm, and delivered card payments for Amazon and Apple.',
+  },
+  {
+    id: 'tata', company: 'Tata Neu', years: '2025 – now', title: 'Leading the next stage',
+    headline: 'UPI, Cards, Payments and Insurance',
+    text: 'Leading backend engineering at Tata Digital, mentoring four engineers, with SBI and HDFC card payments integrated.',
+  },
+]

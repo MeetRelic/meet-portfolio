@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import LaunchIntro, { prefersStill } from './LaunchIntro.jsx'
+import { useEffect, useRef, useState } from 'react'
+import CareerStory from './CareerStory.jsx'
 import ProjectDisc from './ProjectDisc.jsx'
 import DeveloperScene from './DeveloperScene.jsx'
 import SkillPlayground from './SkillPlayground.jsx'
 import SunsetBackdrop from './SunsetBackdrop.jsx'
+import { createSoundtrack } from './soundtrack.js'
 import { projects } from './projects.js'
 
 const skills = ['Java', 'Spring Boot', 'Kafka', 'MongoDB', 'Kubernetes', 'Azure', 'Spring AI', 'MCP']
@@ -37,12 +38,18 @@ function App() {
 
   const playground = useRef(null)
 
-  // The intro plays once per browser tab. The launch buttons replay it.
-  const [introOpen, setIntroOpen] = useState(() => !sessionStorage.getItem('portfolio-intro') && !prefersStill())
-  const closeIntro = useCallback(() => {
-    sessionStorage.setItem('portfolio-intro', 'seen')
-    setIntroOpen(false)
-  }, [])
+  const story = useRef(null)
+  const soundtrack = useRef(null)
+  const [music, setMusic] = useState(false)
+
+  function toggleMusic() {
+    soundtrack.current ??= createSoundtrack()
+    if (music) soundtrack.current.stop()
+    else soundtrack.current.start()
+    setMusic(!music)
+  }
+
+  useEffect(() => () => soundtrack.current?.stop(), [])
 
   function toggleTheme() {
     const nextTheme = theme === 'light' ? 'dark' : 'light'
@@ -65,9 +72,7 @@ function App() {
 
   return (
     <div className="portfolio min-h-screen overflow-hidden bg-[var(--page)] text-[var(--ink)] transition-colors duration-500" data-theme={theme}>
-      {introOpen && <LaunchIntro onDone={closeIntro} />}
       <SunsetBackdrop />
-      <div inert={introOpen}>
       <header className="mx-auto flex w-[calc(100%-2.5rem)] max-w-[1160px] items-center justify-between border-b border-[var(--line)] py-2">
         <a href="#top" className="font-display text-lg font-bold tracking-[-.08em]">MEET<span className="text-[var(--accent)]">.</span></a>
         <div className="flex items-center gap-3 sm:gap-4">
@@ -76,7 +81,7 @@ function App() {
             <a className="transition hover:text-[var(--accent)]" href="#about">About</a>
             <a className="transition hover:text-[var(--accent)]" href="#contact">Contact</a>
           </nav>
-          <button type="button" onClick={() => setIntroOpen(true)} aria-label="Watch the launch" title="Watch the launch" className="launch-button launch-button-small neon-fill"><span aria-hidden="true">🚀</span><b>Launch</b></button>
+          <button type="button" onClick={toggleMusic} aria-pressed={music} aria-label="Music" title={music ? 'Turn music off' : 'Turn music on'} className="music-button"><span className="music-bars" aria-hidden="true"><i /><i /><i /></span><b>{music ? 'Music on' : 'Music off'}</b></button>
           <button type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} className="theme-toggle group relative grid size-9 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-base transition hover:-translate-y-0.5 hover:border-[var(--accent)]">
             <span key={theme} className="theme-spark" aria-hidden="true">{theme === 'light' ? '🌙' : '☀️'}</span>
           </button>
@@ -84,10 +89,12 @@ function App() {
       </header>
 
       <main id="top">
+        <CareerStory ref={story} />
+
         <section id="work" className="overflow-clip pb-16 pt-8 md:pb-20 md:pt-10">
           <div className="mx-auto w-[calc(100%-2.5rem)] max-w-[1160px]">
-            <div className="reveal mb-7 flex flex-wrap items-end justify-between gap-4 md:mb-8"><div><h1 className="mb-3 text-xs font-semibold uppercase tracking-[.2em] text-[var(--accent)]">Meet Gandhi · Lead software engineer</h1><h2 className="font-display text-4xl font-medium tracking-[-.06em] sm:text-5xl">My experience<span className="text-[var(--accent)]">.</span></h2></div><p className="max-w-xs text-sm leading-6 text-[var(--muted)]">Every role, internship and personal project so far. Turn the disc by swiping, dragging or using the arrow keys, then tap a card to open it.</p></div>
-            <ProjectDisc projects={projects} ready={!introOpen} />
+            <div className="reveal mb-7 flex flex-wrap items-end justify-between gap-4 md:mb-8"><div><p className="mb-3 text-xs font-semibold uppercase tracking-[.2em] text-[var(--accent)]">The full detail</p><h2 className="font-display text-4xl font-medium tracking-[-.06em] sm:text-5xl">My experience<span className="text-[var(--accent)]">.</span></h2></div><p className="max-w-xs text-sm leading-6 text-[var(--muted)]">Every role, internship and personal project so far. Turn the disc by swiping, dragging or using the arrow keys, then tap a card to open it.</p></div>
+            <ProjectDisc projects={projects} />
           </div>
         </section>
 
@@ -96,7 +103,7 @@ function App() {
           <div data-obstacle className="reveal relative z-10">
             <p className="max-w-lg text-lg leading-8 text-[var(--muted)] sm:text-xl sm:leading-9">I’m Meet Gandhi, a lead software engineer with 7+ years of experience building scalable fintech, payment and trading platforms. I bring ideas to life with clarity, craft, and a bit of curiosity.</p>
             <div className="playground-actions">
-              <button type="button" onClick={() => setIntroOpen(true)} className="launch-button neon-fill"><span aria-hidden="true">🚀</span> Watch the launch</button>
+              <button type="button" onClick={() => story.current.replay()} className="launch-button neon-fill"><span aria-hidden="true">🚀</span> Replay my story</button>
               <a href="#contact" className="inline-block rounded-full border border-[var(--line)] px-6 py-3 text-sm font-medium transition hover:-translate-y-0.5 hover:border-[var(--accent)]">Let’s talk</a>
             </div>
           </div>
@@ -117,7 +124,6 @@ function App() {
 
       <div className="site-footer">
         <footer className="mx-auto flex w-[calc(100%-2.5rem)] max-w-[1160px] flex-wrap justify-between gap-3 py-6 text-xs text-[var(--muted)]"><span>© {new Date().getFullYear()} Meet Gandhi</span><a href="#top" className="transition hover:text-[var(--ink)]">Back to top ↑</a></footer>
-      </div>
       </div>
     </div>
   )

@@ -1,0 +1,207 @@
+import { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { chapters } from './chapters.js'
+import { prefersStill } from './motion.js'
+import './story.css'
+
+const CHAPTER_TIME = 7000
+
+const stars = Array.from({ length: 90 }, (_, index) => ({
+  x: (index * 61.8034) % 100,
+  y: (index * 37.713 + (index % 7) * 5) % 100,
+  size: 1 + (index % 4) * 0.6,
+}))
+
+const names = [
+  ['Google Pay', 118, 150, 'merchant'], ['Paytm', 482, 176, 'merchant'], ['Amazon', 96, 238, 'merchant'], ['Apple', 498, 262, 'merchant'],
+  ['Visa', 128, 326, 'network'], ['Mastercard', 474, 350, 'network'], ['Diners', 152, 414, 'network'],
+]
+
+// x, body top, body height, wick top, wick height, rising
+const candles = [
+  [70, 470, 46, 456, 76, true], [118, 448, 40, 434, 70, false], [166, 412, 58, 398, 88, true], [214, 384, 50, 366, 84, true],
+  [262, 392, 34, 374, 66, false], [310, 334, 66, 318, 98, true], [358, 300, 52, 282, 84, true], [406, 306, 30, 290, 62, false], [454, 238, 76, 220, 108, true], [502, 196, 60, 176, 92, true],
+]
+
+function Pill({ x, y, children, kind = 'merchant', order = 0 }) {
+  const width = children.length * 11.5 + 38
+  return (
+    <g className="story-pop" style={{ '--order': order }}>
+      <rect x={x - width / 2} y={y - 20} width={width} height="40" rx="20" className={`story-pill story-pill-${kind}`} />
+      <text x={x} y={y + 7} textAnchor="middle" className={`story-pill-text story-pill-text-${kind}`}>{children}</text>
+    </g>
+  )
+}
+
+function Rocket() {
+  return (
+    <g className="story-rocket"><g className="story-rocket-idle"><g transform="translate(-80 -165)">
+      <g className="story-flame"><path d="M56 226C48 276 66 300 80 328C94 300 112 276 104 226Z" fill="url(#story-fire)" /><path d="M68 226C64 256 74 270 80 288C86 270 96 256 92 226Z" fill="#fff6dc" /></g>
+      <g className="story-part story-fin-left"><path d="M46 146C18 166 12 194 16 226L48 206Z" fill="url(#story-red)" /></g>
+      <g className="story-part story-fin-right"><path d="M114 146C142 166 148 194 144 226L112 206Z" fill="url(#story-red)" /></g>
+      <g className="story-part story-engine"><path d="M56 206H104L110 230H50Z" fill="#3d1650" /></g>
+      <g className="story-part story-hull"><path d="M44 92C42 134 44 176 52 210H108C116 176 118 134 116 92Z" fill="url(#story-hull)" /><path d="M48 176H112L109 196H51Z" fill="url(#story-red)" /></g>
+      <g className="story-part story-porthole"><circle cx="80" cy="126" r="19" fill="#3d1650" /><circle cx="80" cy="126" r="13" fill="#8fd8e8" /><path d="M71 123a10 10 0 0 1 9-7" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" /></g>
+      <g className="story-part story-nose"><path d="M44 92C48 52 64 22 80 6C96 22 112 52 116 92Z" fill="url(#story-red)" /></g>
+    </g></g></g>
+  )
+}
+
+function Figure({ figure, still }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    if (still) return undefined
+    const start = performance.now()
+    let frame = requestAnimationFrame(function tick(now) {
+      const progress = Math.min(1, Math.max(0, (now - start - 300) / 1500))
+      ref.current.textContent = `${Math.round(figure.value * (1 - (1 - progress) ** 3))}${figure.suffix}`
+      if (progress < 1) frame = requestAnimationFrame(tick)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [figure, still])
+  return (
+    <p className="story-figure">
+      <strong><span className="sr-only">{figure.value}{figure.suffix}</span><span ref={ref} aria-hidden="true">{still ? figure.value : 0}{figure.suffix}</span></strong>
+      <span>{figure.label}</span>
+    </p>
+  )
+}
+
+export default function CareerStory({ ref }) {
+  const [still] = useState(prefersStill)
+  const [index, setIndex] = useState(0)
+  const [playing, setPlaying] = useState(!still)
+  const [visible, setVisible] = useState(true)
+  const [run, setRun] = useState(0)
+  const rootRef = useRef(null)
+  const chapter = chapters[index]
+  const last = index === chapters.length - 1
+  const running = playing && visible
+
+  const replay = useCallback(() => {
+    setIndex(0)
+    setRun((value) => value + 1)
+    setPlaying(!still)
+  }, [still])
+
+  useImperativeHandle(ref, () => ({
+    replay() {
+      replay()
+      rootRef.current.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' })
+      rootRef.current.focus({ preventScroll: true })
+    },
+  }), [replay, still])
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.35 })
+    observer.observe(rootRef.current)
+    return () => observer.disconnect()
+  }, [])
+
+  // The progress bar drives the story, so pausing one pauses the other.
+  function onBarEnd() {
+    if (last) setPlaying(false)
+    else setIndex(index + 1)
+  }
+
+  function go(next) {
+    setPlaying(false)
+    setIndex(Math.max(0, Math.min(chapters.length - 1, next)))
+  }
+
+  function onKeyDown(event) {
+    if (event.key === 'ArrowRight') go(index + 1)
+    else if (event.key === 'ArrowLeft') go(index - 1)
+    else return
+    event.preventDefault()
+  }
+
+  function togglePlay() {
+    if (!playing && last) replay()
+    else setPlaying(!playing)
+  }
+
+  const scene = (id) => ({ className: `story-scene story-${id}`, 'data-on': chapter.id === id })
+
+  return (
+    <section ref={rootRef} id="story" className="story" data-chapter={index} data-still={still} data-running={running} aria-roledescription="carousel" aria-label="My career, chapter by chapter. Use the left and right arrow keys to change chapter." tabIndex={-1} onKeyDown={onKeyDown}>
+      <div className="story-sky" aria-hidden="true" />
+      <div className="story-stars" aria-hidden="true">{stars.map((star, order) => <i key={order} style={{ left: `${star.x}%`, top: `${star.y}%`, width: star.size, height: star.size }} />)}</div>
+
+      <svg key={run} viewBox="0 0 600 600" className="story-stage" aria-hidden="true">
+        <defs>
+          <linearGradient id="story-hull" x1="0" x2="1"><stop offset="0" stopColor="#fff6ee" /><stop offset=".6" stopColor="#ffdccb" /><stop offset="1" stopColor="#d99bb8" /></linearGradient>
+          <linearGradient id="story-red" x1="0" x2="1"><stop offset="0" stopColor="#ff8a5c" /><stop offset="1" stopColor="#e8387f" /></linearGradient>
+          <linearGradient id="story-fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff3c4" /><stop offset=".4" stopColor="#ffab4a" /><stop offset="1" stopColor="#ff3f8e" stopOpacity="0" /></linearGradient>
+          <linearGradient id="story-card-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff9f6b" /><stop offset="1" stopColor="#e8387f" /></linearGradient>
+          <linearGradient id="story-card-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8fd8e8" /><stop offset="1" stopColor="#7a5cf0" /></linearGradient>
+          <linearGradient id="story-card-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffd27a" /><stop offset="1" stopColor="#ff7ab4" /></linearGradient>
+          <radialGradient id="story-planet" cx="35%" cy="28%"><stop offset="0" stopColor="#ffc58a" /><stop offset=".5" stopColor="#e8487f" /><stop offset="1" stopColor="#5b1a78" /></radialGradient>
+        </defs>
+
+        <g className="story-ground">
+          <rect x="-3000" y="512" width="6000" height="3000" fill="#150624" />
+          <rect x="215" y="500" width="170" height="14" rx="4" fill="#3d1650" />
+          <path d="M404 512V214H434V512M404 254L434 214M404 214L434 254M404 294L434 254M404 254L434 294M404 334L434 294M404 294L434 334M404 374L434 334M404 334L434 374M404 414L434 374M404 374L434 414M404 454L434 414M404 414L434 454M404 494L434 454M404 454L434 494" fill="none" stroke="#2c0f42" strokeWidth="4" />
+        </g>
+
+        <g {...scene('tcs')}>
+          <Pill x={132} y={250} order={5}>Microservices</Pill>
+          <Pill x={496} y={176} order={7}>eKYC portals</Pill>
+          <Pill x={124} y={356} order={9}>Mock APIs</Pill>
+        </g>
+
+        <g {...scene('sigmoid')}>
+          {[['HDFS', 70, 190], ['Spark', 540, 170], ['MapReduce', 96, 318], ['HBase', 540, 300]].map(([label, x, y], order) => {
+            const path = `M${x} ${y}C${x} ${y + 150} ${x < 300 ? 190 : 420} 452 300 452`
+            return <g key={label}><path d={path} className="story-pipe" /><path d={path} className="story-flow" style={{ animationDelay: `${order * -0.4}s` }} /><Pill x={x} y={y} kind="network" order={order * 2}>{label}</Pill></g>
+          })}
+        </g>
+
+        <g {...scene('upstox')}>
+          <path d="M40 520H560M40 400H560M40 280H560M40 160H560" className="story-grid" />
+          {candles.map(([x, top, height, wickTop, wick, up], order) => <g key={x} className="story-candle" data-up={up} style={{ '--order': order }}><rect x={x - 1.5} y={wickTop} width="3" height={wick} /><rect x={x - 14} y={top} width="28" height={height} rx="4" /></g>)}
+          <path d="M70 500C190 440 250 420 320 360S450 260 520 170" pathLength="1" className="story-trend" />
+          <Pill x={96} y={196} order={8}>NSE</Pill><Pill x={186} y={150} order={10}>BSE</Pill>
+        </g>
+
+        <g {...scene('billdesk')}>
+          <ellipse cx="300" cy="290" rx="272" ry="96" transform="rotate(-12 300 290)" className="story-ring" /><ellipse cx="300" cy="290" rx="292" ry="140" transform="rotate(10 300 290)" className="story-ring" />
+          {names.map(([label, x, y, kind], order) => <Pill key={label} x={x} y={y} kind={kind} order={order * 2}>{label}</Pill>)}
+        </g>
+
+        <g {...scene('tata')}>
+          <circle cx="470" cy="560" r="190" fill="url(#story-planet)" className="story-planet" />
+          {[['UPI', 'Payments', 'c', -12, 210, 232], ['HDFC', 'Card payments', 'b', -4, 258, 324], ['SBI', 'Card payments', 'a', 6, 308, 416]].map(([label, note, tone, turn, x, y], order) => (
+            <g key={label} transform={`translate(${x} ${y}) rotate(${turn})`}><g className="story-bankcard" style={{ '--order': order }}>
+              <rect x="-135" y="-82" width="270" height="164" rx="18" fill={`url(#story-card-${tone})`} stroke="#fff" strokeOpacity=".35" />
+              <rect x="-112" y="-20" width="38" height="28" rx="6" fill="#fff3c4" opacity=".85" />
+              <text x="-112" y="-42" className="story-card-name">{label}</text><text x="-112" y="56" className="story-card-note">{note}</text>
+            </g></g>
+          ))}
+        </g>
+        <Rocket />
+      </svg>
+
+      <div className="story-copy">
+        <h1 className="story-owner">Meet Gandhi · Lead software engineer</h1>
+        <div key={`${run}-${index}`} className="story-text" aria-live={running ? 'off' : 'polite'}>
+          <p className="story-when">{chapter.company} · {chapter.years}</p>
+          <h2>{chapter.title}</h2>
+          {chapter.figure ? <Figure figure={chapter.figure} still={still} /> : <p className="story-headline">{chapter.headline}</p>}
+          <p className="story-line">{chapter.text}</p>
+        </div>
+      </div>
+
+      <div className="story-nav">
+        <button type="button" className="story-play" onClick={togglePlay} aria-label={playing ? 'Pause the story' : last ? 'Replay the story' : 'Play the story'}>{playing ? '❚❚' : last ? '↻' : '▶'}</button>
+        <ol>{chapters.map((item, order) => (
+          <li key={item.id}><button type="button" onClick={() => go(order)} aria-current={order === index ? 'step' : undefined} aria-label={`Chapter ${order + 1}: ${item.company}`}>
+            <span className="story-bar">{order < index || (order === index && !playing) ? <i data-full="true" /> : order === index ? <i key={`${run}-${index}`} style={{ animationDuration: `${CHAPTER_TIME}ms` }} onAnimationEnd={onBarEnd} /> : null}</span>
+            <span className="story-name">{item.company}</span>
+          </button></li>
+        ))}</ol>
+        <a href="#work" className="story-skip">Skip <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+  )
+}
