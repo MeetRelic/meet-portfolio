@@ -74,7 +74,7 @@ function App() {
     <div className="portfolio min-h-screen overflow-hidden bg-[var(--page)] text-[var(--ink)] transition-colors duration-500" data-theme={theme}>
       <SunsetBackdrop />
       <header className="mx-auto flex w-[calc(100%-2.5rem)] max-w-[1160px] items-center justify-between border-b border-[var(--line)] py-2">
-        <a href="#top" className="font-display text-lg font-bold tracking-[-.08em]">MEET<span className="text-[var(--accent)]">.</span></a>
+        <a href="#top" className="site-name">Meet</a>
         <div className="flex items-center gap-3 sm:gap-4">
           <nav aria-label="Main navigation" className="flex items-center gap-4 text-xs text-[var(--muted)] sm:gap-6">
             <a className="transition hover:text-[var(--accent)]" href="#work">Work</a>
