@@ -55,28 +55,30 @@ export default function DetailPanel({ project, getOrigin, onClose }) {
       onClose={onClose}
       onClick={(event) => { if (event.target === event.currentTarget) close() }}
     >
-      <div className="min-h-full">
-        <button type="button" onClick={close} aria-label="Close details" className="detail-close">✕</button>
-        <header className="detail-header" style={{ background: project.tone }}>
-          <p className="pr-14 text-xs font-semibold uppercase tracking-[.14em]">{project.dates}</p>
-          <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <h2 id="detail-title" className="font-display text-4xl font-medium leading-none tracking-[-.06em] sm:text-6xl">{project.company}</h2>
-              <p className="mt-3 text-base font-medium">{project.role}</p>
-              <p className="mt-1 text-sm text-black/65">{project.context}</p>
-            </div>
-            {project.stat
-              ? <p className="max-w-44"><span className="block font-display text-4xl font-medium tracking-[-.07em] sm:text-5xl">{project.stat.value}</span><span className="text-xs text-black/65">{project.stat.label}</span></p>
-              : <span aria-hidden="true" className="text-6xl">{project.icon}</span>}
+      <button type="button" onClick={close} aria-label="Close details" className="detail-close">✕</button>
+      <header className="detail-header" style={{ background: project.tone }}>
+        <p className="detail-dates">{project.dates}</p>
+        <div className="detail-heading">
+          <div>
+            <h2 id="detail-title" className="detail-title">{project.company}</h2>
+            <p className="detail-role">{project.role}</p>
+            <p className="detail-context">{project.context}</p>
           </div>
-        </header>
-        <div className="p-6 sm:p-9">
-          <h3 className="text-xs font-semibold uppercase tracking-[.14em] text-[var(--accent)]">Tools and skills</h3>
-          <ul className="mt-4 flex flex-wrap gap-2">{project.tools.map((tool, order) => <li key={tool} className="disc-tool" style={{ '--order': order }}><span>{tool}</span></li>)}</ul>
-          <h3 className="mt-8 text-xs font-semibold uppercase tracking-[.14em] text-[var(--accent)]">What I did</h3>
-          <ul className="disc-points">{project.points.map((point, order) => <li key={point} style={{ '--order': order }}>{point}</li>)}</ul>
-          {project.link && <a href={project.link} target="_blank" rel="noreferrer" className="mt-7 inline-block text-sm font-medium underline decoration-[var(--accent)] underline-offset-4 transition hover:text-[var(--accent)]">See my GitHub ↗</a>}
+          {project.stat
+            ? <p className="detail-stat"><strong>{project.stat.value}</strong><span>{project.stat.label}</span></p>
+            : <span aria-hidden="true" className="detail-icon">{project.icon}</span>}
         </div>
+      </header>
+      <div className="detail-body">
+        <section>
+          <h3 className="detail-label">Tools and skills</h3>
+          <ul className="detail-tools">{project.tools.map((tool, order) => <li key={tool} className="disc-tool" style={{ '--order': order }}><span>{tool}</span></li>)}</ul>
+        </section>
+        <section>
+          <h3 className="detail-label">What I did</h3>
+          <ul className="disc-points" data-single={project.points.length === 1}>{project.points.map((point, order) => <li key={point} style={{ '--order': order }}>{point}</li>)}</ul>
+        </section>
+        {project.link && <a href={project.link} target="_blank" rel="noreferrer" className="detail-link">See my GitHub ↗</a>}
       </div>
     </dialog>
   )
