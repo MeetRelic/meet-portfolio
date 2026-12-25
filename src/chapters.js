@@ -3,8 +3,8 @@
 // figure is optional: a chapter without a number shows its headline instead.
 export const chapters = [
   {
-    id: 'tcs', company: 'TCS', years: '2019 – 2021', title: 'Building the foundations',
-    figure: { value: 90, suffix: '%', label: 'better daily reporting efficiency, with an internal portal' },
+    id: 'tcs', company: 'TCS', years: '2019 – 2021', title: 'Modernizing banking software', time: 4500,
+    figure: { value: 90, suffix: '%', label: 'more efficient daily reporting, with a portal I developed' },
     text: 'Modernized legacy applications and developed transactional microservices on a Royal Bank of Canada project.',
   },
   {

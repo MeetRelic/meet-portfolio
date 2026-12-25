@@ -3,7 +3,7 @@ import { chapters } from './chapters.js'
 import { prefersStill } from './motion.js'
 import './story.css'
 
-const CHAPTER_TIME = 7000
+const CHAPTER_TIME = 7000 // a chapter can set its own time
 
 const stars = Array.from({ length: 90 }, (_, index) => ({
   x: (index * 61.8034) % 100,
@@ -16,12 +16,10 @@ const names = [
   ['Visa', 128, 326, 'network'], ['Mastercard', 474, 350, 'network'], ['Diners', 152, 414, 'network'],
 ]
 
-// Light pills are what was built, dark pills are the stack behind it.
-const tcsWork = [
-  ['Spring Boot', 116, 80, 'network'], ['Spring MVC', 291, 80, 'network'], ['JPA', 420, 80, 'network'], ['MySQL', 520, 80, 'network'],
-  ['Transaction reconciliation', 199, 134, 'merchant'], ['Microservices', 477, 134, 'merchant'],
-  ['Cron job', 125, 188, 'merchant'], ['eKYC portals', 294, 188, 'merchant'], ['Mock APIs', 469, 188, 'merchant'],
-  ['Selenium', 118, 290, 'network'], ['HtmlUnit', 118, 348, 'network'], ['JUnit', 512, 290, 'network'],
+// Docked on either side of the rocket: the stack on the left, the work on the right.
+const tcsGroups = [
+  { side: 'left', title: 'Built with', x: 105, tags: ['Spring Boot', 'Spring MVC', 'JPA + MySQL', 'JUnit + Selenium'] },
+  { side: 'right', title: 'Worked on', x: 499, tags: ['Microservices', 'eKYC portals', 'Reconciliation', 'Cron job'] },
 ]
 
 // x, body top, body height, wick top, wick height, rising
@@ -153,11 +151,24 @@ export default function CareerStory({ ref }) {
         <g className="story-ground">
           <rect x="-3000" y="512" width="6000" height="3000" fill="#150624" />
           <rect x="215" y="500" width="170" height="14" rx="4" fill="#3d1650" />
-          <path d="M404 512V214H434V512M404 254L434 214M404 214L434 254M404 294L434 254M404 254L434 294M404 334L434 294M404 294L434 334M404 374L434 334M404 334L434 374M404 414L434 374M404 374L434 414M404 454L434 414M404 414L434 454M404 494L434 454M404 454L434 494" fill="none" stroke="#2c0f42" strokeWidth="4" />
+          <path transform="translate(-33 0)" d="M404 512V214H434V512M404 254L434 214M404 214L434 254M404 294L434 254M404 254L434 294M404 334L434 294M404 294L434 334M404 374L434 334M404 334L434 374M404 414L434 374M404 374L434 414M404 454L434 414M404 414L434 454M404 494L434 454M404 454L434 494" fill="none" stroke="#2c0f42" strokeWidth="4" />
         </g>
 
         <g {...scene('tcs')}>
-          {tcsWork.map(([label, x, y, kind], order) => <Pill key={label} x={x} y={y} kind={kind} order={order}>{label}</Pill>)}
+          {tcsGroups.map(({ side, title, x, tags }) => (
+            <g key={side} className={`story-dock story-dock-${side}`}>
+              <text x={x} y="262" textAnchor="middle" className="story-dock-title">{title}</text>
+              {tags.map((tag, order) => {
+                const y = 300 + order * 47
+                return (
+                  <g key={tag} style={{ '--order': order }}>
+                    <path d={`M${side === 'left' ? x + 88 : x - 88} ${y}H300`} className="story-dock-line" />
+                    <g className="story-dock-tag"><rect x={x - 88} y={y - 18} width="176" height="36" rx="10" /><text x={x} y={y + 6} textAnchor="middle">{tag}</text></g>
+                  </g>
+                )
+              })}
+            </g>
+          ))}
         </g>
 
         <g {...scene('sigmoid')}>
@@ -218,7 +229,7 @@ export default function CareerStory({ ref }) {
         <button type="button" className="story-play" onClick={togglePlay} aria-label={playing ? 'Pause the story' : last ? 'Replay the story' : 'Play the story'}>{playing ? '❚❚' : last ? '↻' : '▶'}</button>
         <ol>{chapters.map((item, order) => (
           <li key={item.id}><button type="button" onClick={() => go(order)} aria-current={order === index ? 'step' : undefined} aria-label={`Chapter ${order + 1}: ${item.company}`}>
-            <span className="story-bar">{order < index || (order === index && !playing) ? <i data-full="true" /> : order === index ? <i key={`${run}-${index}`} style={{ animationDuration: `${CHAPTER_TIME}ms` }} onAnimationEnd={onBarEnd} /> : null}</span>
+            <span className="story-bar">{order < index || (order === index && !playing) ? <i data-full="true" /> : order === index ? <i key={`${run}-${index}`} style={{ animationDuration: `${chapter.time ?? CHAPTER_TIME}ms` }} onAnimationEnd={onBarEnd} /> : null}</span>
             <span className="story-name">{item.company}</span>
           </button></li>
         ))}</ol>
