@@ -16,10 +16,15 @@ const names = [
   ['Visa', 128, 326, 'network'], ['Mastercard', 474, 350, 'network'], ['Diners', 152, 414, 'network'],
 ]
 
-// Docked on either side of the rocket: the stack on the left, the work on the right.
+// Docked on either side of the rocket, left and right.
 const tcsGroups = [
   { side: 'left', title: 'Built with', x: 105, tags: ['Spring Boot', 'Spring MVC', 'JPA + MySQL', 'JUnit + Selenium'] },
   { side: 'right', title: 'Worked on', x: 499, tags: ['Microservices', 'eKYC portals', 'Reconciliation', 'Cron job'] },
+]
+
+const sigmoidGroups = [
+  { side: 'left', title: 'Store', x: 105, tags: ['HDFS', 'HBase'] },
+  { side: 'right', title: 'Process', x: 499, tags: ['MapReduce', 'Spark'] },
 ]
 
 // x, body top, body height, wick top, wick height, rising
@@ -36,6 +41,23 @@ function Pill({ x, y, children, kind = 'merchant', order = 0 }) {
       <text x={x} y={y + 7} textAnchor="middle" className={`story-pill-text story-pill-text-${kind}`}>{children}</text>
     </g>
   )
+}
+
+function Dock({ groups, top = 300 }) {
+  return groups.map(({ side, title, x, tags }) => (
+    <g key={side} className={`story-dock story-dock-${side}`}>
+      <text x={x} y={top - 38} textAnchor="middle" className="story-dock-title">{title}</text>
+      {tags.map((tag, order) => {
+        const y = top + order * 47
+        return (
+          <g key={tag} style={{ '--order': order }}>
+            <path d={`M${side === 'left' ? x + 88 : x - 88} ${y}H300`} className="story-dock-line" />
+            <g className="story-dock-tag"><rect x={x - 88} y={y - 18} width="176" height="36" rx="10" /><text x={x} y={y + 6} textAnchor="middle">{tag}</text></g>
+          </g>
+        )
+      })}
+    </g>
+  ))
 }
 
 function Rocket() {
@@ -145,6 +167,7 @@ export default function CareerStory({ ref }) {
           <linearGradient id="story-card-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff9f6b" /><stop offset="1" stopColor="#e8387f" /></linearGradient>
           <linearGradient id="story-card-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8fd8e8" /><stop offset="1" stopColor="#7a5cf0" /></linearGradient>
           <linearGradient id="story-card-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffd27a" /><stop offset="1" stopColor="#ff7ab4" /></linearGradient>
+          <linearGradient id="story-lake" x1="0" x2="1"><stop offset="0" stopColor="#7a5cf0" /><stop offset=".5" stopColor="#2f7f9c" /><stop offset="1" stopColor="#7a5cf0" /></linearGradient>
           <radialGradient id="story-planet" cx="35%" cy="28%"><stop offset="0" stopColor="#ffc58a" /><stop offset=".5" stopColor="#e8487f" /><stop offset="1" stopColor="#5b1a78" /></radialGradient>
         </defs>
 
@@ -155,27 +178,16 @@ export default function CareerStory({ ref }) {
         </g>
 
         <g {...scene('tcs')}>
-          {tcsGroups.map(({ side, title, x, tags }) => (
-            <g key={side} className={`story-dock story-dock-${side}`}>
-              <text x={x} y="262" textAnchor="middle" className="story-dock-title">{title}</text>
-              {tags.map((tag, order) => {
-                const y = 300 + order * 47
-                return (
-                  <g key={tag} style={{ '--order': order }}>
-                    <path d={`M${side === 'left' ? x + 88 : x - 88} ${y}H300`} className="story-dock-line" />
-                    <g className="story-dock-tag"><rect x={x - 88} y={y - 18} width="176" height="36" rx="10" /><text x={x} y={y + 6} textAnchor="middle">{tag}</text></g>
-                  </g>
-                )
-              })}
-            </g>
-          ))}
+          <Dock groups={tcsGroups} />
         </g>
 
         <g {...scene('sigmoid')}>
-          {[['HDFS', 70, 190], ['Spark', 540, 170], ['MapReduce', 96, 318], ['HBase', 540, 300]].map(([label, x, y], order) => {
-            const path = `M${x} ${y}C${x} ${y + 150} ${x < 300 ? 190 : 420} 452 300 452`
-            return <g key={label}><path d={path} className="story-pipe" /><path d={path} className="story-flow" style={{ animationDelay: `${order * -0.4}s` }} /><Pill x={x} y={y} kind="network" order={order * 2}>{label}</Pill></g>
-          })}
+          <g className="story-lake">
+            <ellipse cx="300" cy="560" rx="280" ry="34" fill="url(#story-lake)" />
+            <path d="M92 548H508M60 562H214M386 562H540M112 577H214M386 577H488" className="story-ripple" />
+            <text x="300" y="573" textAnchor="middle" className="story-lake-name">Data lake</text>
+          </g>
+          <Dock groups={sigmoidGroups} top={341} />
         </g>
 
         <g {...scene('upstox')}>

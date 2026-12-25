@@ -40,12 +40,15 @@
 .story-dock-left rect { fill: #2b1148; } .story-dock-left .story-dock-tag text { fill: #fff3ee; }
 .story-dock-right rect { fill: #ffe0c8; } .story-dock-right .story-dock-tag text { fill: #1d0b26; }
 .story-dock-line { fill: none; stroke: #ffe2b8; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 11; }
+.story-lake { transform-box: fill-box; transform-origin: center; }
+.story-scene[data-on="true"] .story-lake { animation: story-fill 1s cubic-bezier(.2,.9,.3,1) .5s both; }
+.story-ripple { fill: none; stroke: #c9f0f5; stroke-opacity: .55; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 34 26; animation: story-ripple 3s linear infinite; }
+.story-lake-name { fill: #fff; font-size: 21px; font-weight: 600; }
+.story-sigmoid .story-dock-line { stroke: #ffd27a; stroke-width: 6; stroke-dasharray: 1 11; }
 .story-dock-left { --away: -240px; } .story-dock-right { --away: 240px; }
 .story-scene[data-on="true"] .story-dock-title { animation: story-fade .5s ease .5s both; }
 .story-scene[data-on="true"] .story-dock-tag { animation: story-dock .65s cubic-bezier(.2,1.25,.4,1) calc(.6s + var(--order) * .16s) both; }
 .story-scene[data-on="true"] .story-dock-line { animation: story-fade .3s ease calc(1.2s + var(--order) * .16s) both, story-feed .6s linear infinite; }
-.story-pipe { fill: none; stroke: #2b1148; stroke-width: 12; stroke-linecap: round; opacity: .6; }
-.story-flow { fill: none; stroke: #ffd27a; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 22; animation: story-flow .7s linear infinite; }
 .story-grid { fill: none; stroke: #fff3ee; stroke-opacity: .13; stroke-width: 1.5; }
 .story-candle { fill: #ff7ab4; transform-box: fill-box; transform-origin: center bottom; } .story-candle[data-up="true"] { fill: #8fe3c8; }
 .story-scene[data-on="true"] .story-candle { animation: story-grow .5s cubic-bezier(.2,1.2,.4,1) calc(.5s + var(--order) * .1s) both; }
@@ -98,8 +101,9 @@
 @keyframes story-pop { from { opacity: 0; transform: translateY(-120px) scale(.6); } }
 @keyframes story-fade { from { opacity: 0; } }
 @keyframes story-dock { from { opacity: 0; transform: translateX(var(--away)); } }
+@keyframes story-fill { from { opacity: 0; transform: scale(.1, .4); } }
+@keyframes story-ripple { to { stroke-dashoffset: -60; } }
 @keyframes story-feed { to { stroke-dashoffset: -12; } }
-@keyframes story-flow { to { stroke-dashoffset: -24; } }
 @keyframes story-grow { from { opacity: 0; transform: scaleY(0); } }
 @keyframes story-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes story-planet { from { transform: translateY(320px); } }

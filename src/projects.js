@@ -63,10 +63,10 @@ export const projects = [
     tone: '#ffe09a',
     stat: { value: '30%', label: 'lower infrastructure costs' },
     points: [
-      'Worked on end-to-end big data solutions for a Goldman Sachs project.',
+      'Worked on end-to-end big data solutions for a Goldman Sachs project, and helped build its data lake.',
       'Designed and implemented a big data solution that transformed a client’s trading platform, improving data storage efficiency by 40%.',
     ],
-    tools: ['HDFS', 'MapReduce', 'Spark', 'HBase'],
+    tools: ['HDFS', 'MapReduce', 'Spark', 'HBase', 'Data lake'],
   },
   {
     company: 'TCS',

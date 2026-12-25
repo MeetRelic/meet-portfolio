@@ -1,5 +1,5 @@
 // The career story below the experience disc, oldest first. Claims are from the resume,
-// plus the ULIP journey and the TCS stack, which Meet added.
+// plus the ULIP journey, the TCS stack and the data lake, which Meet added.
 // figure is optional: a chapter without a number shows its headline instead.
 export const chapters = [
   {
@@ -10,7 +10,7 @@ export const chapters = [
   {
     id: 'sigmoid', company: 'Sigmoid', years: '2021 – 2022', title: 'Fuelled by big data',
     figure: { value: 40, suffix: '%', label: 'better data storage efficiency' },
-    text: 'Designed a big data solution for a client’s trading platform, and cut infrastructure costs by 30%.',
+    text: 'Designed a big data solution for a Goldman Sachs trading platform and helped build its data lake, cutting infrastructure costs by 30%.',
   },
   {
     id: 'upstox', company: 'Upstox', years: '2022 – 2023', title: 'Trading takes off',
