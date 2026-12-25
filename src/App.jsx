@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import LaunchIntro, { prefersStill } from './LaunchIntro.jsx'
 import ProjectDisc from './ProjectDisc.jsx'
 import DeveloperScene from './DeveloperScene.jsx'
+import SkillPlayground from './SkillPlayground.jsx'
 import SunsetBackdrop from './SunsetBackdrop.jsx'
 import { projects } from './projects.js'
 
@@ -13,18 +14,18 @@ const profiles = [
   { label: 'LeetCode', href: 'https://leetcode.com/u/meetngandhi/' },
 ]
 
-const backgroundItems = [
-  { icon: '🏦', label: 'Banking', top: '1%', left: '2%', tilt: '-7deg' },
-  { icon: '↗', label: 'Finance', top: '4%', left: '20%', tilt: '5deg' },
-  { icon: '📦', label: 'Shipping', top: '1%', left: '39%', tilt: '6deg' },
-  { icon: '🚀', label: 'Delivery', top: '4%', left: '59%', tilt: '-4deg' },
-  { icon: '∞', label: 'CI / CD', top: '1%', right: '2%', tilt: '4deg' },
-  { icon: '☕', label: 'Java', bottom: '1%', left: '3%', tilt: '-5deg' },
-  { icon: '🐍', label: 'Python', bottom: '4%', left: '19%', tilt: '7deg' },
-  { icon: '◈', label: 'Databricks', bottom: '1%', left: '38%', tilt: '-6deg' },
-  { icon: '🍃', label: 'MongoDB', bottom: '4%', left: '58%', tilt: '5deg' },
-  { icon: '▰', label: 'Redis', bottom: '1%', left: '80%', tilt: '-5deg' },
-  { icon: '◉', label: 'Kafka', bottom: '4%', right: '2%', tilt: '4deg' },
+const playItems = [
+  { icon: '🏦', label: 'Banking', tilt: -7 },
+  { icon: '↗', label: 'Finance', tilt: 5 },
+  { icon: '📦', label: 'Shipping', tilt: 6 },
+  { icon: '🚀', label: 'Delivery', tilt: -4 },
+  { icon: '∞', label: 'CI / CD', tilt: 4 },
+  { icon: '☕', label: 'Java', tilt: -5 },
+  { icon: '🐍', label: 'Python', tilt: 7 },
+  { icon: '◈', label: 'Databricks', tilt: -6 },
+  { icon: '🍃', label: 'MongoDB', tilt: 5 },
+  { icon: '▰', label: 'Redis', tilt: -5 },
+  { icon: '◉', label: 'Kafka', tilt: 4 },
 ]
 
 function App() {
@@ -34,8 +35,10 @@ function App() {
     return 'dark'
   })
 
-  // The intro plays once per visit, and not for links into a section.
-  const [introOpen, setIntroOpen] = useState(() => !sessionStorage.getItem('portfolio-intro') && !window.location.hash && !prefersStill())
+  const playground = useRef(null)
+
+  // The intro plays once per browser tab. The launch buttons replay it.
+  const [introOpen, setIntroOpen] = useState(() => !sessionStorage.getItem('portfolio-intro') && !prefersStill())
   const closeIntro = useCallback(() => {
     sessionStorage.setItem('portfolio-intro', 'seen')
     setIntroOpen(false)
@@ -73,7 +76,7 @@ function App() {
             <a className="transition hover:text-[var(--accent)]" href="#about">About</a>
             <a className="transition hover:text-[var(--accent)]" href="#contact">Contact</a>
           </nav>
-          <button type="button" onClick={() => setIntroOpen(true)} aria-label="Replay the launch intro" title="Replay the launch intro" className="grid size-9 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-base transition hover:-translate-y-0.5 hover:border-[var(--accent)]"><span aria-hidden="true">🚀</span></button>
+          <button type="button" onClick={() => setIntroOpen(true)} aria-label="Watch the launch" title="Watch the launch" className="launch-button launch-button-small neon-fill"><span aria-hidden="true">🚀</span><b>Launch</b></button>
           <button type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} className="theme-toggle group relative grid size-9 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-base transition hover:-translate-y-0.5 hover:border-[var(--accent)]">
             <span key={theme} className="theme-spark" aria-hidden="true">{theme === 'light' ? '🌙' : '☀️'}</span>
           </button>
@@ -88,22 +91,20 @@ function App() {
           </div>
         </section>
 
-        <section className="relative mx-auto grid w-[calc(100%-2.5rem)] max-w-[1160px] items-center gap-12 py-20 md:grid-cols-2 md:py-28">
-          <div className="hero-sky" aria-hidden="true">
-            {backgroundItems.map((item, index) => (
-              <span key={item.label} className={`float-token float-token-${index + 1}`} style={{ top: item.top, right: item.right, bottom: item.bottom, left: item.left, '--tilt': item.tilt, animationDelay: `${index * -0.7}s` }}>
-                <span className="float-token-icon">{item.icon}</span>{item.label}
-              </span>
-            ))}
-          </div>
-          <div className="reveal relative z-10">
+        <section className="relative mx-auto grid w-[calc(100%-2.5rem)] max-w-[1160px] items-center gap-12 playground-section md:grid-cols-2">
+          <SkillPlayground items={playItems} ref={playground} />
+          <div data-obstacle className="reveal relative z-10">
             <p className="max-w-lg text-lg leading-8 text-[var(--muted)] sm:text-xl sm:leading-9">I’m Meet Gandhi, a lead software engineer with 7+ years of experience building scalable fintech, payment and trading platforms. I bring ideas to life with clarity, craft, and a bit of curiosity.</p>
-            <a href="#contact" className="mt-8 inline-block rounded-full border border-[var(--line)] px-6 py-3 text-sm font-medium transition hover:-translate-y-0.5 hover:border-[var(--accent)]">Let’s talk</a>
+            <div className="playground-actions">
+              <button type="button" onClick={() => setIntroOpen(true)} className="launch-button neon-fill"><span aria-hidden="true">🚀</span> Watch the launch</button>
+              <a href="#contact" className="inline-block rounded-full border border-[var(--line)] px-6 py-3 text-sm font-medium transition hover:-translate-y-0.5 hover:border-[var(--accent)]">Let’s talk</a>
+            </div>
           </div>
-          <div className="relative z-10 mx-auto aspect-[4/5] w-full max-w-[400px] rotate-2 rounded-[45%_45%_8px_8px] neon-frame p-4 transition-transform duration-500 hover:rotate-0 md:justify-self-end">
+          <div data-obstacle className="relative z-10 mx-auto aspect-[4/5] w-full max-w-[400px] rotate-2 rounded-[45%_45%_8px_8px] neon-frame p-4 transition-transform duration-500 hover:rotate-0 md:justify-self-end">
             <DeveloperScene className="size-full rounded-[45%_45%_4px_4px]" />
             <span aria-hidden="true" className="absolute -right-5 top-12 grid size-16 place-items-center rounded-full neon-fill font-display text-2xl">✳</span>
           </div>
+          <p data-obstacle className="playground-hint">Grab a skill and throw it. <button type="button" onClick={() => playground.current.shake()}>Shake them up</button> or <button type="button" onClick={() => playground.current.tidy()}>tidy them</button>.</p>
         </section>
 
         <section id="about" className="mx-auto grid w-[calc(100%-2.5rem)] max-w-[1160px] gap-8 py-20 md:grid-cols-[.8fr_1.2fr] md:gap-20 md:py-28">
