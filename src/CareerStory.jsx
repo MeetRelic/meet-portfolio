@@ -16,6 +16,14 @@ const names = [
   ['Visa', 128, 326, 'network'], ['Mastercard', 474, 350, 'network'], ['Diners', 152, 414, 'network'],
 ]
 
+// Light pills are what was built, dark pills are the stack behind it.
+const tcsWork = [
+  ['Spring Boot', 116, 80, 'network'], ['Spring MVC', 291, 80, 'network'], ['JPA', 420, 80, 'network'], ['MySQL', 520, 80, 'network'],
+  ['Transaction reconciliation', 199, 134, 'merchant'], ['Microservices', 477, 134, 'merchant'],
+  ['Cron job', 125, 188, 'merchant'], ['eKYC portals', 294, 188, 'merchant'], ['Mock APIs', 469, 188, 'merchant'],
+  ['Selenium', 118, 290, 'network'], ['HtmlUnit', 118, 348, 'network'], ['JUnit', 512, 290, 'network'],
+]
+
 // x, body top, body height, wick top, wick height, rising
 const candles = [
   [70, 470, 46, 456, 76, true], [118, 448, 40, 434, 70, false], [166, 412, 58, 398, 88, true], [214, 384, 50, 366, 84, true],
@@ -149,9 +157,7 @@ export default function CareerStory({ ref }) {
         </g>
 
         <g {...scene('tcs')}>
-          <Pill x={132} y={250} order={5}>Microservices</Pill>
-          <Pill x={496} y={176} order={7}>eKYC portals</Pill>
-          <Pill x={124} y={356} order={9}>Mock APIs</Pill>
+          {tcsWork.map(([label, x, y, kind], order) => <Pill key={label} x={x} y={y} kind={kind} order={order}>{label}</Pill>)}
         </g>
 
         <g {...scene('sigmoid')}>

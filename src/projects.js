@@ -78,13 +78,14 @@ export const projects = [
     stat: { value: '90%', label: 'better daily reporting efficiency' },
     points: [
       'Modernized legacy applications and developed transactional microservices using an integrated routing system.',
+      'Worked on a transaction reconciliation job and a cron job.',
       'Developed an internal task management and reporting portal.',
       'Contributed to the backend of eKYC verification portals for Validus, a Singapore-based fintech firm.',
       'Developed mock APIs for integration testing, and collaborated on Salesforce API integrations.',
       'Implemented UI enhancements using hybrid development technologies.',
       'Followed commercial banking standards for documentation, testing and code review.',
     ],
-    tools: ['Microservices', 'Mock APIs', 'Salesforce API', 'eKYC', 'Hybrid UI'],
+    tools: ['Spring Boot', 'Spring MVC', 'JPA', 'MySQL', 'JUnit', 'Selenium', 'HtmlUnit', 'Cron jobs', 'Microservices', 'Mock APIs', 'Salesforce API', 'eKYC', 'Hybrid UI'],
   },
   {
     company: 'Tax-O-Smart',

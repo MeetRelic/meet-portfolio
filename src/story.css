@@ -110,4 +110,5 @@
   .story-pill-text { font-size: 21px; }
   .story-nav { height: 74px; gap: 12px; padding: 0 16px; } .story-nav ol { gap: 6px; } .story-nav li button { padding: 18px 0; } .story-bar { margin: 0; } .story-name { display: none; }
 }
+@media (max-width: 360px) { .story { min-height: 750px; } .story-stage { height: calc(100% - 74px - 340px); } }
 @media (prefers-reduced-motion: reduce) { .story, .story *, .story-scene[data-on="true"] * { animation: none !important; transition: none !important; } }

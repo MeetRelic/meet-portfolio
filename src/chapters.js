@@ -1,5 +1,5 @@
 // The career story below the experience disc, oldest first. Claims are from the resume,
-// plus the ULIP journey, which Meet added.
+// plus the ULIP journey and the TCS stack, which Meet added.
 // figure is optional: a chapter without a number shows its headline instead.
 export const chapters = [
   {
