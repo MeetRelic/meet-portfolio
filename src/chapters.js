@@ -1,5 +1,5 @@
 // The career story below the experience disc, oldest first. Claims are from the resume,
-// plus the ULIP journey, the TCS stack and the data lake, which Meet added.
+// plus the ULIP journey, the TCS stack, the data lake and the wider Upstox work, which Meet added.
 // figure is optional: a chapter without a number shows its headline instead.
 export const chapters = [
   {
@@ -14,8 +14,10 @@ export const chapters = [
   },
   {
     id: 'upstox', company: 'Upstox', years: '2022 – 2023', title: 'Trading takes off',
-    figure: { value: 5, suffix: 'M+', label: 'customers served by the mutual funds backend' },
-    text: 'Architected a trading backend for exchanges like NSE and BSE: 40% more trading volume and 50% lower latency.',
+    // Company total, from Upstox's press release of 20 August 2026 ("over 2 crore fully KYC-registered customers"):
+    // https://assets.upstox.com/website/press-release/upstox-crosses-2-crore-customers-reinforcing-its-position-as-one-of-indias-most-trusted-investing-platforms.pdf
+    figure: { value: 20, suffix: 'M+', label: 'registered customers across all of Upstox today' },
+    text: 'Architected a trading backend for exchanges like NSE and BSE, and directed a mutual funds backend serving 5M+ customers. Also worked on pre-IPO, the F&O ticker and payments.',
   },
   {
     id: 'billdesk', company: 'BillDesk', years: '2023 – 2025', title: 'Payments at scale',

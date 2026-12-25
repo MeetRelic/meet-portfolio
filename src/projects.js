@@ -39,7 +39,7 @@ export const projects = [
   {
     company: 'Upstox',
     role: 'SDE-2',
-    context: 'Trading and mutual funds',
+    context: 'Trading, mutual funds, pre-IPO, F&O and payments',
     dates: 'Feb 2022 – Apr 2023',
     icon: '📈',
     tone: '#ff9f7a',
@@ -47,6 +47,7 @@ export const projects = [
     points: [
       'Architected and developed a scalable backend for trading with exchanges like NSE and BSE, also reducing latency by 50%.',
       'Directed development of a mutual funds backend serving over 5 million customers, with 25% faster transaction processing.',
+      'Worked on pre-IPO, the F&O ticker and payments.',
       'Led the adoption of Quartz-based scheduling, reducing overall processing time by 30%, and added Redis caching to lighten database load.',
       'Migrated the system from Node.js to Java, improving performance by 30%.',
       'Implemented user data preprocessing and real-time notifications, for a 30% boost in engagement and 20% less churn.',

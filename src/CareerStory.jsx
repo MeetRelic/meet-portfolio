@@ -29,9 +29,12 @@ const sigmoidGroups = [
 
 // x, body top, body height, wick top, wick height, rising
 const candles = [
-  [70, 470, 46, 456, 76, true], [118, 448, 40, 434, 70, false], [166, 412, 58, 398, 88, true], [214, 384, 50, 366, 84, true],
-  [262, 392, 34, 374, 66, false], [310, 334, 66, 318, 98, true], [358, 300, 52, 282, 84, true], [406, 306, 30, 290, 62, false], [454, 238, 76, 220, 108, true], [502, 196, 60, 176, 92, true],
+  [66, 382, 28, 374, 46, true], [108, 347, 35, 339, 53, true], [150, 330, 30, 320, 50, true], [192, 335, 20, 324, 40, false],
+  [234, 300, 40, 291, 59, true], [276, 280, 31, 269, 50, true], [318, 284, 18, 274, 37, false], [360, 243, 46, 232, 65, true], [402, 218, 36, 206, 55, true],
 ]
+// Two rows of equal chips under the chart: what I worked on, then how it was built.
+const upstoxWork = ['Mutual funds', 'Pre-IPO', 'F&O ticker', 'Payments']
+const upstoxStack = ['Quartz jobs', 'Redis caching', 'Node.js to Java']
 
 function Pill({ x, y, children, kind = 'merchant', order = 0 }) {
   const width = children.length * 11.5 + 38
@@ -58,6 +61,19 @@ function Dock({ groups, top = 300 }) {
       })}
     </g>
   ))
+}
+
+function ChipRow({ labels, y, tone, delay = 0 }) {
+  const gap = 8
+  const width = (540 - gap * (labels.length - 1)) / labels.length
+  return labels.map((label, order) => {
+    const x = 30 + order * (width + gap)
+    return (
+      <g key={label} className={`story-chip story-chip-${tone}`} style={{ '--order': order + delay }}>
+        <rect x={x} y={y - 18} width={width} height="36" rx="10" /><text x={x + width / 2} y={y + 6} textAnchor="middle">{label}</text>
+      </g>
+    )
+  })
 }
 
 function Rocket() {
@@ -191,10 +207,14 @@ export default function CareerStory({ ref }) {
         </g>
 
         <g {...scene('upstox')}>
-          <path d="M40 520H560M40 400H560M40 280H560M40 160H560" className="story-grid" />
-          {candles.map(([x, top, height, wickTop, wick, up], order) => <g key={x} className="story-candle" data-up={up} style={{ '--order': order }}><rect x={x - 1.5} y={wickTop} width="3" height={wick} /><rect x={x - 14} y={top} width="28" height={height} rx="4" /></g>)}
-          <path d="M70 500C190 440 250 420 320 360S450 260 520 170" pathLength="1" className="story-trend" />
-          <Pill x={96} y={196} order={8}>NSE</Pill><Pill x={186} y={150} order={10}>BSE</Pill>
+          <rect x="30" y="150" width="540" height="284" rx="18" className="story-screen" />
+          <path d="M30 202H570M30 260H440M30 318H440M30 376H440M440 202V434" className="story-grid" />
+          {['NSE', 'BSE'].map((name, order) => <g key={name} className="story-exchange"><rect x={48 + order * 72} y="161" width="62" height="30" rx="8" /><text x={79 + order * 72} y="182" textAnchor="middle">{name}</text></g>)}
+          {candles.map(([x, top, height, wickTop, wick, up], order) => <g key={x} className="story-candle" data-up={up} style={{ '--order': order }}><rect x={x - 1.5} y={wickTop} width="3" height={wick} /><rect x={x - 12} y={top} width="24" height={height} rx="4" /></g>)}
+          <path d="M66 398C120 376 190 352 234 322S390 262 446 168" pathLength="1" className="story-trend" />
+          {[['+40%', 'volume', 276], ['−50%', 'latency', 364]].map(([value, label, y]) => <g key={label} className="story-reading"><text x="505" y={y} textAnchor="middle">{value}</text><text x="505" y={y + 26} textAnchor="middle">{label}</text></g>)}
+          <ChipRow labels={upstoxWork} y={466} tone="light" />
+          <ChipRow labels={upstoxStack} y={512} tone="dark" delay={4} />
         </g>
 
         <g {...scene('billdesk')}>
