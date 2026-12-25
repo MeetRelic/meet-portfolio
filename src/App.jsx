@@ -89,16 +89,16 @@ function App() {
       </header>
 
       <main id="top">
-        <CareerStory ref={story} />
-
         <section id="work" className="overflow-clip pb-16 pt-8 md:pb-20 md:pt-10">
           <div className="mx-auto w-[calc(100%-2.5rem)] max-w-[1160px]">
-            <div className="reveal mb-7 flex flex-wrap items-end justify-between gap-4 md:mb-8"><div><p className="mb-3 text-xs font-semibold uppercase tracking-[.2em] text-[var(--accent)]">The full detail</p><h2 className="font-display text-4xl font-medium tracking-[-.06em] sm:text-5xl">My experience<span className="text-[var(--accent)]">.</span></h2></div><p className="max-w-xs text-sm leading-6 text-[var(--muted)]">Every role, internship and personal project so far. Turn the disc by swiping, dragging or using the arrow keys, then tap a card to open it.</p></div>
+            <div className="reveal mb-7 flex flex-wrap items-end justify-between gap-4 md:mb-8"><div><h1 className="mb-3 text-xs font-semibold uppercase tracking-[.2em] text-[var(--accent)]">Meet Gandhi · Lead software engineer</h1><h2 className="font-display text-4xl font-medium tracking-[-.06em] sm:text-5xl">My experience<span className="text-[var(--accent)]">.</span></h2></div><p className="max-w-xs text-sm leading-6 text-[var(--muted)]">Every role, internship and personal project so far. Turn the disc by swiping, dragging or using the arrow keys, then tap a card to open it.</p></div>
             <ProjectDisc projects={projects} />
           </div>
         </section>
 
-        <section className="relative mx-auto grid w-[calc(100%-2.5rem)] max-w-[1160px] items-center gap-12 playground-section md:grid-cols-2">
+        <CareerStory ref={story} />
+
+        <section id="skills" className="relative mx-auto grid w-[calc(100%-2.5rem)] max-w-[1160px] items-center gap-12 playground-section md:grid-cols-2">
           <SkillPlayground items={playItems} ref={playground} />
           <div data-obstacle className="reveal relative z-10">
             <p className="max-w-lg text-lg leading-8 text-[var(--muted)] sm:text-xl sm:leading-9">I’m Meet Gandhi, a lead software engineer with 7+ years of experience building scalable fintech, payment and trading platforms. I bring ideas to life with clarity, craft, and a bit of curiosity.</p>

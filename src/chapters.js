@@ -1,4 +1,4 @@
-// The career story on the landing page, oldest first. Every claim is from the resume.
+// The career story below the experience disc, oldest first. Every claim is from the resume.
 // figure is optional: a chapter without a number shows its headline instead.
 export const chapters = [
   {

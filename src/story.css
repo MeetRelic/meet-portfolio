@@ -1,6 +1,6 @@
 /* Resting styles are each chapter's finished scene, which is all that visitors
    with reduced motion see. Moving between chapters changes data-chapter. */
-.story { --climb: 0; position: relative; isolation: isolate; width: calc(100% - 32px); max-width: 1500px; height: calc(100vh - 85px); height: calc(100dvh - 85px); min-height: 580px; max-height: 960px; margin: 16px auto; overflow: hidden; border-radius: 28px; color: #fff3ee; background: #0d0620; box-shadow: 0 24px 80px rgb(30 6 40 / 35%); outline: none; scroll-margin: 16px; }
+.story { --climb: 0; position: relative; isolation: isolate; width: calc(100% - 32px); max-width: 1500px; height: calc(100vh - 85px); height: calc(100dvh - 85px); min-height: 580px; max-height: 960px; margin: 16px auto; overflow: clip; border-radius: 28px; color: #fff3ee; background: #0d0620; box-shadow: 0 24px 80px rgb(30 6 40 / 35%); outline: none; scroll-margin: 16px; }
 .story[data-chapter="1"] { --climb: .1; } .story[data-chapter="2"] { --climb: .5; } .story[data-chapter="3"] { --climb: .84; } .story[data-chapter="4"] { --climb: 1; }
 .story-sky { position: absolute; z-index: -2; inset: auto 0 0; height: 320%; background: linear-gradient(180deg, #0d0620 0%, #1b0b3b 32%, #45145f 55%, #96256f 74%, #e8486c 87%, #ff9c5f 95%); transform: translateY(calc(var(--climb) * 68.75%)); transition: transform 2s cubic-bezier(.5,0,.2,1); }
 .story-stars { position: absolute; z-index: -1; inset: 0; opacity: 0; transition: opacity 1.4s ease .5s; }
@@ -85,6 +85,9 @@
 @keyframes story-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes story-planet { from { transform: translateY(320px); } }
 @keyframes story-deal { from { opacity: 0; transform: translate(240px, -260px) rotate(40deg) scale(.4); } }
+
+/* Hold the opening animation until the section scrolls into view. */
+.story[data-waiting="true"] * { animation-play-state: paused !important; }
 
 @media (max-width: 960px) {
   .story { width: calc(100% - 20px); height: calc(100dvh - 73px); min-height: 700px; max-height: 860px; margin: 10px auto; border-radius: 22px; }

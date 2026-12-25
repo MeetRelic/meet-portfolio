@@ -46,10 +46,10 @@ function Rocket() {
   )
 }
 
-function Figure({ figure, still }) {
+function Figure({ figure, still, started }) {
   const ref = useRef(null)
   useEffect(() => {
-    if (still) return undefined
+    if (still || !started) return undefined
     const start = performance.now()
     let frame = requestAnimationFrame(function tick(now) {
       const progress = Math.min(1, Math.max(0, (now - start - 300) / 1500))
@@ -57,7 +57,7 @@ function Figure({ figure, still }) {
       if (progress < 1) frame = requestAnimationFrame(tick)
     })
     return () => cancelAnimationFrame(frame)
-  }, [figure, still])
+  }, [figure, still, started])
   return (
     <p className="story-figure">
       <strong><span className="sr-only">{figure.value}{figure.suffix}</span><span ref={ref} aria-hidden="true">{still ? figure.value : 0}{figure.suffix}</span></strong>
@@ -70,7 +70,8 @@ export default function CareerStory({ ref }) {
   const [still] = useState(prefersStill)
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(!still)
-  const [visible, setVisible] = useState(true)
+  const [visible, setVisible] = useState(false)
+  const [started, setStarted] = useState(still)
   const [run, setRun] = useState(0)
   const rootRef = useRef(null)
   const chapter = chapters[index]
@@ -92,7 +93,10 @@ export default function CareerStory({ ref }) {
   }), [replay, still])
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.35 })
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting)
+      if (entry.isIntersecting) setStarted(true)
+    }, { threshold: 0.35 })
     observer.observe(rootRef.current)
     return () => observer.disconnect()
   }, [])
@@ -123,7 +127,7 @@ export default function CareerStory({ ref }) {
   const scene = (id) => ({ className: `story-scene story-${id}`, 'data-on': chapter.id === id })
 
   return (
-    <section ref={rootRef} id="story" className="story" data-chapter={index} data-still={still} data-running={running} aria-roledescription="carousel" aria-label="My career, chapter by chapter. Use the left and right arrow keys to change chapter." tabIndex={-1} onKeyDown={onKeyDown}>
+    <section ref={rootRef} id="story" className="story" data-chapter={index} data-still={still} data-running={running} data-waiting={!started} aria-roledescription="carousel" aria-label="My career, chapter by chapter. Use the left and right arrow keys to change chapter." tabIndex={-1} onKeyDown={onKeyDown}>
       <div className="story-sky" aria-hidden="true" />
       <div className="story-stars" aria-hidden="true">{stars.map((star, order) => <i key={order} style={{ left: `${star.x}%`, top: `${star.y}%`, width: star.size, height: star.size }} />)}</div>
 
@@ -183,11 +187,11 @@ export default function CareerStory({ ref }) {
       </svg>
 
       <div className="story-copy">
-        <h1 className="story-owner">Meet Gandhi · Lead software engineer</h1>
+        <p className="story-owner">My career in five chapters</p>
         <div key={`${run}-${index}`} className="story-text" aria-live={running ? 'off' : 'polite'}>
           <p className="story-when">{chapter.company} · {chapter.years}</p>
           <h2>{chapter.title}</h2>
-          {chapter.figure ? <Figure figure={chapter.figure} still={still} /> : <p className="story-headline">{chapter.headline}</p>}
+          {chapter.figure ? <Figure figure={chapter.figure} still={still} started={started} /> : <p className="story-headline">{chapter.headline}</p>}
           <p className="story-line">{chapter.text}</p>
         </div>
       </div>
@@ -200,7 +204,7 @@ export default function CareerStory({ ref }) {
             <span className="story-name">{item.company}</span>
           </button></li>
         ))}</ol>
-        <a href="#work" className="story-skip">Skip <span aria-hidden="true">↓</span></a>
+        <a href="#skills" className="story-skip">Skip <span aria-hidden="true">↓</span></a>
       </div>
     </section>
   )
