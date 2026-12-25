@@ -45,7 +45,7 @@ function App() {
   function toggleMusic() {
     soundtrack.current ??= createSoundtrack()
     if (music) soundtrack.current.stop()
-    else soundtrack.current.start()
+    else soundtrack.current.start().catch(() => setMusic(false))
     setMusic(!music)
   }
 
@@ -81,7 +81,7 @@ function App() {
             <a className="transition hover:text-[var(--accent)]" href="#about">About</a>
             <a className="transition hover:text-[var(--accent)]" href="#contact">Contact</a>
           </nav>
-          <button type="button" onClick={toggleMusic} aria-pressed={music} aria-label="Music" title={music ? 'Turn music off' : 'Turn music on'} className="music-button"><span className="music-bars" aria-hidden="true"><i /><i /><i /></span><b>{music ? 'Music on' : 'Music off'}</b></button>
+          <button type="button" onClick={toggleMusic} aria-pressed={music} aria-label="Music" title={music ? 'Turn music off' : 'Turn music on: Space City by MintoDog'} className="music-button"><span className="music-bars" aria-hidden="true"><i /><i /><i /></span><b>{music ? 'Music on' : 'Music off'}</b></button>
           <button type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} className="theme-toggle group relative grid size-9 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-base transition hover:-translate-y-0.5 hover:border-[var(--accent)]">
             <span key={theme} className="theme-spark" aria-hidden="true">{theme === 'light' ? '🌙' : '☀️'}</span>
           </button>
