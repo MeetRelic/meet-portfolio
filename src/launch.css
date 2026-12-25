@@ -1,0 +1,79 @@
+/* The resting styles are the finished scene; the animations lead up to it.
+   Visitors with reduced motion only ever see that finished scene. */
+.launch { --rocket-h: min(44vh, 400px); position: fixed; inset: 0; z-index: 50; overflow: hidden; color: #fff3ee; background: #0d0620; }
+html:has(.launch) { overflow: hidden; }
+.launch-sky { position: absolute; inset: 0 0 auto; height: 300vh; height: 300dvh; background: linear-gradient(180deg, #0d0620 0%, #1b0b3b 34%, #4a1766 58%, #b02a7c 76%, #ff6a6d 89%, #ffb36b 97%); animation: launch-climb 3.2s cubic-bezier(.55,0,.25,1) 2.5s both; }
+.launch-ground { position: absolute; inset: auto 0 0; height: 13vh; background: #150624; }
+.launch-pad { position: absolute; left: 50%; top: -10px; width: 220px; height: 12px; border-radius: 4px; background: #3d1650; transform: translateX(-50%); }
+.launch-tower { position: absolute; left: calc(50% + 96px); bottom: 100%; width: 30px; height: calc(var(--rocket-h) * .86); border: 3px solid #240b38; border-bottom: 0; background: repeating-linear-gradient(45deg, transparent 0 9px, #240b38 9px 12px), repeating-linear-gradient(-45deg, transparent 0 9px, #240b38 9px 12px); }
+.launch-star { position: absolute; border-radius: 50%; background: #ffe9d6; opacity: .8; animation: launch-star .5s ease-out both; }
+.launch-streaks i { position: absolute; top: 0; width: 2px; height: 22vh; border-radius: 2px; background: linear-gradient(transparent, #ffb3d6); opacity: 0; animation: launch-streak .55s linear 5; }
+
+.launch-copy { position: absolute; inset: 7vh 20px auto; text-align: center; }
+.launch-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #ffc08a; animation: launch-rise .6s ease-out .1s both; }
+.launch-count { margin-top: 6px; font-family: var(--font-display); font-size: clamp(64px, 11vh, 116px); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.06em; line-height: 1; animation: launch-rise .5s ease-out 2.8s both; }
+.launch-count-label { margin-top: 4px; font-size: 15px; animation: launch-rise .5s ease-out 2.95s both; }
+
+.launch-rocket { position: absolute; left: 50%; top: 54%; height: var(--rocket-h); aspect-ratio: 160 / 330; transform: translate(-50%, -50%); filter: drop-shadow(0 0 34px rgb(255 95 162 / 45%)); animation: launch-lift 2.1s cubic-bezier(.6,0,.2,1) 2.5s both; }
+.launch-rocket svg { width: 100%; height: 100%; overflow: visible; }
+.launch-shake { height: 100%; animation: launch-shake .09s linear 1.5s 42 alternate, launch-hover 2.4s ease-in-out 5.4s infinite alternate; }
+.launch-part { transform-box: fill-box; transform-origin: center; animation: launch-assemble .55s cubic-bezier(.2,1.3,.4,1) both; }
+.launch-engine { --from: translateY(90px); animation-delay: .1s; }
+.launch-body { --from: translateY(-220px); animation-delay: .25s; }
+.launch-fin-left { --from: translateX(-190px) rotate(-60deg); animation-delay: .5s; }
+.launch-fin-right { --from: translateX(190px) rotate(60deg); animation-delay: .6s; }
+.launch-window { --from: scale(0); animation-delay: .78s; }
+.launch-nose { --from: translateY(-260px) rotate(20deg); animation-delay: .85s; }
+.launch-flame { transform-box: fill-box; transform-origin: center top; animation: launch-ignite .6s ease-in 1.7s both, launch-burn .14s ease-in-out 2.3s infinite alternate; }
+.launch-smoke { position: absolute; left: 50%; bottom: 12vh; }
+.launch-smoke i { position: absolute; left: -45px; bottom: -30px; width: 90px; height: 90px; border-radius: 50%; background: #ffd9cc; filter: blur(9px); opacity: 0; animation: launch-puff 1.7s ease-out; }
+.launch-ring { position: absolute; left: 50%; top: 54%; width: min(76vw, 760px); height: min(38vw, 250px); border: 1px solid rgb(255 163 209 / 38%); border-radius: 50%; transform: translate(-50%, -50%) rotate(-12deg); animation: launch-ring 1s ease-out 3.6s both; }
+.launch-ring-2 { width: min(92vw, 980px); height: min(52vw, 370px); border-color: rgb(255 192 138 / 30%); transform: translate(-50%, -50%) rotate(9deg); animation-delay: 5.2s; }
+
+.launch-name { position: absolute; padding: 9px 18px; border-radius: 999px; font-size: 17px; font-weight: 600; white-space: nowrap; animation: launch-dock .75s cubic-bezier(.2,1.2,.4,1) both; }
+.launch-merchant { color: #1d0b26; background: #ffc9a3; }
+.launch-network { border: 1.5px solid #ffa3d1; background: #2b1148; }
+.launch-left { right: calc(50% + 130px); }
+.launch-right { left: calc(50% + 130px); }
+.launch-left:nth-of-type(odd) { margin-right: 60px; }
+.launch-right:nth-of-type(even) { margin-left: 60px; }
+.launch-digit { position: absolute; left: 50%; top: 24%; font-family: var(--font-display); font-size: 110px; font-weight: 600; line-height: 1; opacity: 0; transform: translateX(-50%); animation: launch-digit .4s ease-out; }
+.launch-captions { position: absolute; inset: auto 20px max(5vh, 28px); display: grid; text-align: center; font-family: var(--font-display); font-size: clamp(20px, 3.2vh, 30px); font-weight: 500; letter-spacing: -.03em; }
+.launch-captions p { grid-area: 1 / 1; place-self: end center; padding: 6px 20px; white-space: nowrap; border-radius: 999px; background: rgb(13 6 32 / 78%); opacity: 0; animation: launch-caption 1s linear; }
+.launch-captions p[data-last="true"] { opacity: 1; animation: launch-rise .5s ease-out both; }
+.launch-skip { position: absolute; right: max(20px, calc(50% - 580px)); top: 14px; min-height: 40px; padding: 0 16px; border: 1px solid rgb(255 243 238 / 40%); border-radius: 999px; background: rgb(13 6 32 / 70%); font-size: 13px; font-weight: 500; cursor: pointer; }
+.launch-skip:hover { border-color: #ffa3d1; }
+.launch-skip:focus-visible { outline: 2px solid #ffa3d1; outline-offset: 3px; }
+
+.launch[data-leaving="true"] { opacity: 0; transition: opacity .45s ease .35s; }
+.launch[data-leaving="true"] .launch-shake { animation: launch-exit .75s cubic-bezier(.6,0,.9,.4) forwards; }
+
+@keyframes launch-climb { from { transform: translateY(calc(-100% + 100vh)); transform: translateY(calc(-100% + 100dvh)); } }
+@keyframes launch-star { from { opacity: 0; transform: scale(0); } }
+@keyframes launch-streak { from { opacity: .7; transform: translateY(-30vh); } to { opacity: .2; transform: translateY(110vh); } }
+@keyframes launch-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes launch-lift { from { transform: translate(-50%, calc(-50% + 33vh - var(--rocket-h) * .5 + var(--rocket-h) * .3)); } }
+@keyframes launch-shake { from { transform: translateX(-1.6px); } to { transform: translateX(1.6px); } }
+@keyframes launch-hover { from { transform: translateY(5px); } to { transform: translateY(-7px); } }
+@keyframes launch-assemble { from { opacity: 0; transform: var(--from); } }
+@keyframes launch-ignite { from { opacity: 0; transform: scaleY(0); } }
+@keyframes launch-burn { from { transform: scale(.94, .86); } to { transform: scale(1.04, 1.1); } }
+@keyframes launch-puff { 0% { opacity: 0; transform: translateX(0) scale(.2); } 25% { opacity: .85; } 100% { opacity: 0; transform: translate(calc(var(--x) * 2.2), 40px) scale(2.2); } }
+@keyframes launch-ring { from { opacity: 0; scale: .3; } }
+@keyframes launch-dock { from { opacity: 0; transform: translateY(-46vh) scale(.7); } }
+@keyframes launch-digit { 0% { opacity: 0; transform: translateX(-50%) scale(1.7); } 30%, 75% { opacity: 1; transform: translateX(-50%); } 100% { opacity: 0; transform: translateX(-50%) scale(.8); } }
+@keyframes launch-caption { 0% { opacity: 0; transform: translateY(12px); } 14%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes launch-exit { to { transform: translateY(-120vh); } }
+
+@media (max-width: 680px) {
+  .launch { --rocket-h: min(36vh, 300px); }
+  .launch-name { padding: 7px 12px; font-size: 13px; }
+  .launch-left { right: calc(50% + 58px); }
+  .launch-right { left: calc(50% + 58px); }
+  .launch-left:nth-of-type(odd), .launch-right:nth-of-type(even) { margin-inline: 0; }
+  .launch-tower { left: calc(50% + 66px); }
+  .launch-pad { width: 160px; }
+  .launch-captions { font-size: 19px; }
+  .launch-copy { top: max(9vh, 68px); }
+}
+@media (prefers-reduced-motion: reduce) { .launch, .launch * { animation: none !important; transition: none !important; } }
