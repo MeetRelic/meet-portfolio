@@ -4,6 +4,7 @@ import ProjectDisc from './ProjectDisc.jsx'
 import DeveloperScene from './DeveloperScene.jsx'
 import SkillPlayground from './SkillPlayground.jsx'
 import SunsetBackdrop from './SunsetBackdrop.jsx'
+import resume from './Meet-Gandhi-Resume.pdf'
 import { createSoundtrack } from './soundtrack.js'
 import { projects } from './projects.js'
 
@@ -105,6 +106,7 @@ function App() {
             <div className="playground-actions">
               <button type="button" onClick={() => story.current.replay()} className="launch-button neon-fill"><span aria-hidden="true">🚀</span> Replay my story</button>
               <a href="#contact" className="inline-block rounded-full border border-[var(--line)] px-6 py-3 text-sm font-medium transition hover:-translate-y-0.5 hover:border-[var(--accent)]">Let’s talk</a>
+              <a href={resume} download="Meet-Gandhi-Resume.pdf" className="resume-link">Download resume <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div data-obstacle className="relative z-10 mx-auto aspect-[4/5] w-full max-w-[400px] rotate-2 rounded-[45%_45%_8px_8px] neon-frame p-4 transition-transform duration-500 hover:rotate-0 md:justify-self-end">
@@ -119,7 +121,7 @@ function App() {
           <div className="reveal"><p className="max-w-2xl text-lg leading-8 text-[var(--muted)]">I like turning complex ideas into clear, useful experiences. My work moves between payment architecture, distributed systems and AI-powered automation, guided by care for the details and the people on the other side of the screen.</p><div className="mt-8 flex flex-wrap gap-2">{skills.map((skill) => <span key={skill} className="rounded-full border border-[var(--line)] px-4 py-2 text-xs text-[var(--muted)]">{skill}</span>)}</div></div>
         </section>
 
-        <section id="contact" className="contact-panel py-20 md:py-28"><div className="reveal mx-auto flex w-[calc(100%-2.5rem)] max-w-[1160px] flex-col items-start justify-between gap-9 md:flex-row md:items-end"><div><p className="mb-4 text-xs font-semibold uppercase tracking-[.2em] text-[var(--accent)]">Have a project in mind?</p><h2 className="max-w-3xl font-display text-5xl font-medium leading-[.95] tracking-[-.07em] sm:text-7xl">Let’s make<br/>something matter.</h2></div><div className="flex flex-col items-start gap-5 md:items-end"><a href="mailto:meetngandhi@gmail.com" className="rounded-full contact-button px-6 py-3 text-sm font-semibold transition hover:-translate-y-1">Get in touch ↗</a><ul className="flex gap-5 text-sm">{profiles.map((profile) => <li key={profile.label}><a href={profile.href} target="_blank" rel="noreferrer" className="underline underline-offset-4 transition hover:opacity-70">{profile.label}</a></li>)}</ul></div></div></section>
+        <section id="contact" className="contact-panel py-20 md:py-28"><div className="reveal mx-auto flex w-[calc(100%-2.5rem)] max-w-[1160px] flex-col items-start justify-between gap-9 md:flex-row md:items-end"><div><p className="mb-4 text-xs font-semibold uppercase tracking-[.2em] text-[var(--accent)]">Have a project in mind?</p><h2 className="max-w-3xl font-display text-5xl font-medium leading-[.95] tracking-[-.07em] sm:text-7xl">Let’s make<br/>something matter.</h2></div><div className="flex flex-col items-start gap-5 md:items-end"><div className="contact-actions"><a href="mailto:meetngandhi@gmail.com" className="rounded-full contact-button px-6 py-3 text-sm font-semibold transition hover:-translate-y-1">Get in touch ↗</a><a href={resume} download="Meet-Gandhi-Resume.pdf" className="resume-link">Download resume <span aria-hidden="true">↓</span></a></div><ul className="flex gap-5 text-sm">{profiles.map((profile) => <li key={profile.label}><a href={profile.href} target="_blank" rel="noreferrer" className="underline underline-offset-4 transition hover:opacity-70">{profile.label}</a></li>)}</ul></div></div></section>
       </main>
 
       <div className="site-footer">

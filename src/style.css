@@ -140,3 +140,7 @@ html:has(.detail-panel[open]) { overflow: hidden; }
 
 .site-name { font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
 @media (max-width: 360px) { .portfolio > header nav { gap: 10px; } }
+.resume-link { display: inline-block; padding: 12px 24px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 500; transition: border-color .2s ease, transform .2s ease; }
+.resume-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-panel .resume-link { border-color: currentColor; }

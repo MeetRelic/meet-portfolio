@@ -13,6 +13,8 @@ The roles and projects on the rotating disc live in `src/projects.js`; each can 
 
 The career story below the disc is written in `src/chapters.js`.
 
+The resume download is `src/Meet-Gandhi-Resume.pdf`; replace that file to update it.
+
 ## Music
 
 - Track: [Space City](https://opengameart.org/content/space-city) by MintoDog
