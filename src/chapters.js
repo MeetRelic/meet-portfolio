@@ -1,4 +1,5 @@
-// The career story below the experience disc, oldest first. Every claim is from the resume.
+// The career story below the experience disc, oldest first. Claims are from the resume,
+// plus the ULIP journey, which Meet added.
 // figure is optional: a chapter without a number shows its headline instead.
 export const chapters = [
   {
@@ -24,6 +25,6 @@ export const chapters = [
   {
     id: 'tata', company: 'Tata Neu', years: '2025 – now', title: 'Leading the next stage',
     headline: 'UPI, Cards, Payments and Insurance',
-    text: 'Leading backend engineering at Tata Digital, mentoring four engineers, with SBI and HDFC card payments integrated.',
+    text: 'Leading backend engineering, mentoring four engineers, with SBI and HDFC card payments integrated. Developed and led the ULIP insurance journey, because insurance always helps users.',
   },
 ]

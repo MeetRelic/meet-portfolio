@@ -174,14 +174,26 @@ export default function CareerStory({ ref }) {
         </g>
 
         <g {...scene('tata')}>
-          <circle cx="470" cy="560" r="190" fill="url(#story-planet)" className="story-planet" />
-          {[['UPI', 'Payments', 'c', -12, 210, 232], ['HDFC', 'Card payments', 'b', -4, 258, 324], ['SBI', 'Card payments', 'a', 6, 308, 416]].map(([label, note, tone, turn, x, y], order) => (
-            <g key={label} transform={`translate(${x} ${y}) rotate(${turn})`}><g className="story-bankcard" style={{ '--order': order }}>
-              <rect x="-135" y="-82" width="270" height="164" rx="18" fill={`url(#story-card-${tone})`} stroke="#fff" strokeOpacity=".35" />
-              <rect x="-112" y="-20" width="38" height="28" rx="6" fill="#fff3c4" opacity=".85" />
-              <text x="-112" y="-42" className="story-card-name">{label}</text><text x="-112" y="56" className="story-card-note">{note}</text>
+          <circle cx="500" cy="560" r="190" fill="url(#story-planet)" className="story-planet" />
+          <g className="story-pop" style={{ '--order': 0 }}>
+            <path d="M110 92Q200 20 290 92" className="story-pay-path" />
+            {[110, 290].map((x) => <g key={x}><rect x={x - 34} y="100" width="68" height="120" rx="13" fill="#2b1148" stroke="#ffc9a3" strokeWidth="3.5" /><path d={`M${x - 9} 112H${x + 9}`} stroke="#ffc9a3" strokeWidth="3.5" strokeLinecap="round" /></g>)}
+            <path d="M110 184V142M94 158L110 142L126 158" className="story-pay-mark" /><path d="M273 163L286 176L309 150" className="story-pay-mark story-pay-done" />
+            <g className="story-coin"><circle cx="200" cy="56" r="21" fill="#ffd27a" stroke="#fff3c4" strokeWidth="2.5" /><text x="200" y="65" textAnchor="middle" className="story-rupee">₹</text></g>
+            <text x="200" y="168" textAnchor="middle" className="story-label">UPI</text><text x="200" y="198" textAnchor="middle" className="story-label-note">Payments</text>
+          </g>
+          {[['HDFC', 'b', -5, 142, 338], ['SBI', 'a', 5, 386, 344]].map(([label, tone, turn, x, y], order) => (
+            <g key={label} transform={`translate(${x} ${y}) rotate(${turn})`}><g className="story-bankcard" style={{ '--order': order + 1 }}>
+              <rect x="-112" y="-70" width="224" height="140" rx="17" fill={`url(#story-card-${tone})`} stroke="#fff" strokeOpacity=".35" />
+              <rect x="-92" y="-18" width="34" height="26" rx="6" fill="#fff3c4" opacity=".85" />
+              <text x="-92" y="-34" className="story-card-name">{label}</text><text x="-92" y="48" className="story-card-note">Card payments</text>
             </g></g>
           ))}
+          <g className="story-pop" style={{ '--order': 8 }}>
+            <path d="M88 436C104 449 122 455 140 456V500C140 532 116 551 88 562C60 551 36 532 36 500V456C54 455 72 449 88 436Z" fill="url(#story-card-c)" stroke="#fff3c4" strokeWidth="3" />
+            <path d="M88 530C68 515 60 505 60 494C60 484 67 478 75 478C81 478 86 481 88 486C90 481 95 478 101 478C109 478 116 484 116 494C116 505 108 515 88 530Z" fill="#fff6ee" className="story-heart" />
+            <text x="160" y="498" className="story-label">Insurance</text><text x="160" y="526" className="story-label-note">ULIP journey</text>
+          </g>
         </g>
         <Rocket />
       </svg>
